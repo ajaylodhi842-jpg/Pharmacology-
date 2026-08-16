@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mediverse — Drug Class Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E9ECE7;
+    --paper-line:#d7ddd3;
+    --card:#F5F6F2;
+    --ink:#1C2A28;
+    --ink-soft:#4B5C57;
+    --sage:#3F6357;
+    --sage-deep:#2A453C;
+    --gold:#A9812F;
+    --vermilion:#A6382C;
+    --vermilion-soft:#c9564a;
+    --rule:#c7cdc0;
+    --shadow: 0 1px 0 rgba(28,42,40,0.06);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 27px, var(--paper-line) 28px),
+      repeating-linear-gradient(90deg, transparent, transparent 27px, var(--paper-line) 28px),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Source Serif 4', serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--gold); color:#fff; }
+  a{color:inherit;}
+
+  /* ---------- Header ---------- */
+  header{
+    padding:56px 6vw 40px;
+    border-bottom:2px solid var(--ink);
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--sage-deep);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px;height:2px;background:var(--vermilion);display:inline-block;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-optical-sizing:auto;
+    font-weight:600;
+    font-size:clamp(40px,6vw,76px);
+    line-height:0.98;
+    margin:14px 0 10px;
+    letter-spacing:-0.01em;
+  }
+  h1 em{
+    font-style:italic;
+    font-weight:300;
+    color:var(--sage-deep);
+  }
+  .sub{
+    max-width:640px;
+    font-size:17px;
+    color:var(--ink-soft);
+    line-height:1.55;
+    margin:0 0 30px;
+  }
+  .rx-mark{
+    position:absolute;
+    right:6vw; top:50px;
+    font-family:'Fraunces', serif;
+    font-size:120px;
+    font-weight:300;
+    color:transparent;
+    -webkit-text-stroke:1.5px var(--ink);
+    opacity:.55;
+    line-height:1;
+    pointer-events:none;
+    user-select:none;
+  }
+  @media (max-width:900px){ .rx-mark{display:none;} }
+
+  .search-row{
+    display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+  }
+  #search{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+    padding:13px 16px;
+    border:1.5px solid var(--ink);
+    background:var(--card);
+    color:var(--ink);
+    min-width:280px;
+    flex:1;
+    max-width:420px;
+  }
+  #search:focus{outline:2px solid var(--gold); outline-offset:2px;}
+  #search::placeholder{color:#8b9490;}
+  .count-badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    letter-spacing:.05em;
+  }
+
+  /* ---------- Layout ---------- */
+  .layout{
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:0;
+  }
+  @media (max-width:820px){
+    .layout{grid-template-columns:1fr;}
+  }
+  nav.index{
+    position:sticky; top:0;
+    align-self:start;
+    max-height:100vh;
+    overflow-y:auto;
+    padding:30px 18px 40px 6vw;
+    border-right:1.5px solid var(--rule);
+  }
+  @media (max-width:820px){
+    nav.index{position:static; max-height:none; border-right:none; border-bottom:1.5px solid var(--rule); padding:20px 6vw;}
+  }
+  nav.index .tab{
+    display:flex; align-items:center; gap:9px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:.03em;
+    color:var(--ink-soft);
+    padding:8px 10px;
+    margin-bottom:2px;
+    border-left:2px solid transparent;
+    cursor:pointer;
+    text-decoration:none;
+    transition:all .15s ease;
+  }
+  nav.index .tab:hover{ color:var(--ink); border-left-color:var(--rule); }
+  nav.index .tab.active{ color:var(--sage-deep); border-left-color:var(--vermilion); background:rgba(63,99,87,0.06); font-weight:600; }
+  nav.index .tab svg{ width:15px; height:15px; flex:none; opacity:.85; }
+  nav.index .tab .n{ margin-left:auto; opacity:.5; font-size:11px; }
+
+  main{ padding:10px 6vw 90px; min-width:0; }
+
+  .system-section{ padding-top:52px; scroll-margin-top:14px; }
+  .system-head{
+    display:flex; align-items:baseline; gap:14px;
+    border-bottom:1.5px solid var(--ink);
+    padding-bottom:10px; margin-bottom:26px;
+  }
+  .system-head svg{ width:30px; height:30px; color:var(--sage-deep); flex:none; }
+  .system-head h2{
+    font-family:'Fraunces', serif;
+    font-weight:600; font-size:30px; margin:0;
+    letter-spacing:-0.01em;
+  }
+  .system-head .tag{
+    margin-left:auto;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; color:var(--ink-soft); letter-spacing:.08em;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(310px,1fr));
+    gap:22px;
+    margin-bottom:10px;
+  }
+
+  /* ---------- Card: prescription label ---------- */
+  .card{
+    background:var(--card);
+    border:1.2px solid var(--ink);
+    position:relative;
+    box-shadow:var(--shadow);
+    padding:0;
+  }
+  .card::before{
+    /* perforated tear edge */
+    content:"";
+    display:block;
+    height:8px;
+    background-image: radial-gradient(circle, var(--paper) 2.2px, transparent 2.3px);
+    background-size: 14px 14px;
+    background-position: 4px -6px;
+    border-bottom:1px dashed var(--rule);
+  }
+  .card-head{
+    padding:16px 18px 12px;
+    border-bottom:1px dashed var(--rule);
+  }
+  .card-icon{
+    width:34px; height:34px; color:var(--sage-deep); margin-bottom:8px;
+  }
+  .card-icon svg{width:100%; height:100%;}
+  .card-head h3{
+    font-family:'Fraunces', serif;
+    font-size:19px; font-weight:600; margin:0 0 3px;
+    line-height:1.2;
+  }
+  .examples{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; color:var(--gold); letter-spacing:.02em;
+  }
+  .card-body{ padding:14px 18px 18px; }
+  .field{ margin-bottom:12px; }
+  .field:last-child{ margin-bottom:0; }
+  .field-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--sage-deep); font-weight:600;
+    display:flex; align-items:center; gap:6px;
+    margin-bottom:5px;
+  }
+  .field-label.se{ color:var(--vermilion); }
+  .field-label.other{ color:var(--ink-soft); }
+  .field-label::before{ content:""; width:6px;height:6px; background:currentColor; display:inline-block; }
+  .moa-text{ font-size:14px; line-height:1.5; color:var(--ink); margin:0; }
+  .se-list{ margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:5px 6px; }
+  .se-list li{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; color:var(--vermilion-soft);
+    background:rgba(166,56,44,0.07);
+    border:1px solid rgba(166,56,44,0.25);
+    padding:2px 7px;
+  }
+  .drug-list{ margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:5px 6px; }
+  .drug-list li{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    padding:2px 8px;
+  }
+  .drug-list.common li{
+    color:var(--sage-deep);
+    background:rgba(63,99,87,0.08);
+    border:1px solid rgba(63,99,87,0.3);
+    font-weight:600;
+  }
+  .drug-list.other li{
+    color:var(--ink-soft);
+    background:rgba(28,42,40,0.04);
+    border:1px solid var(--rule);
+  }
+
+  .no-results{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--ink-soft); font-size:13px; padding:40px 0;
+  }
+
+  footer{
+    border-top:2px solid var(--ink);
+    padding:26px 6vw 40px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="rx-mark">℞</span>
+  <div class="eyebrow">Reference · Pharmacology · by Ajay</div>
+  <h1>Medi<em>verse</em></h1>
+  <p class="sub">A field reference to major drug classes — organized by body system, with mechanism of action, common and other drugs, and characteristic adverse effects for each. Search by class or drug name.</p>
+  <div class="search-row">
+    <input id="search" type="text" placeholder="Search a class or drug — e.g. 'beta blocker', 'statin', 'atropine'…" autocomplete="off">
+    <span class="count-badge" id="countBadge"></span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="index" id="indexNav"></nav>
+  <main id="main"></main>
+</div>
+
+<footer>
+  <span>Mediverse — for study reference only, not clinical guidance. Written by Ajay.</span>
+  <span id="totalCount"></span>
+</footer>
+
+<!-- Icon library (shared) -->
+<svg width="0" height="0" style="position:absolute">
+<defs>
+  <symbol id="ic-ans" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v6M12 15v6M4 12h4M16 12h4M6.5 6.5l2.8 2.8M14.7 14.7l2.8 2.8M6.5 17.5l2.8-2.8M14.7 9.3l2.8-2.8"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="ic-cns" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3.5c-2.5.5-4 2.6-4 5 0 1.2.4 2 .9 2.8-.6.6-1 1.4-1 2.4 0 1.7 1.2 3 2.8 3.3.2 1.7 1.6 3 3.4 3 .7 0 1.3-.2 1.9-.6"/><path d="M15 3.5c2.5.5 4 2.6 4 5 0 1.2-.4 2-.9 2.8.6.6 1 1.4 1 2.4 0 1.7-1.2 3-2.8 3.3-.2 1.7-1.6 3-3.4 3-.7 0-1.3-.2-1.9-.6"/><path d="M12 4v16"/></symbol>
+  <symbol id="ic-cardio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.5 8.5c0 5-8.5 10-8.5 10s-8.5-5-8.5-10a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"/><path d="M3 12h3l2-4 3 7 2-5 1.5 2H21"/></symbol>
+  <symbol id="ic-resp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3v7a3 3 0 0 1-3 3H4a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1"/><path d="M15 3v7a3 3 0 0 0 3 3h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1"/><path d="M12 3v6"/></symbol>
+  <symbol id="ic-gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3c0 3-3 3-3 6.5S8 13 8 16a4 4 0 0 1-4 4"/><path d="M16 3c0 2-2 2.5-2 5s2.5 2.5 2.5 5-2.5 3-2.5 5 1.5 3 3 3"/></symbol>
+  <symbol id="ic-endo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="3.2"/><circle cx="17" cy="7" r="2.4"/><circle cx="12" cy="16" r="3.6"/><path d="M9.7 8.8 10.6 13M14.6 8.4 13.2 13"/></symbol>
+  <symbol id="ic-anti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="12" rx="8" ry="4.5" transform="rotate(45 12 12)"/><path d="M8.5 15.5 4 20M15.5 8.5 20 4"/><path d="M9.5 14.5v-1M11 16v-1M13 8v-1M14.5 9.5v-1"/></symbol>
+  <symbol id="ic-analg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="ic-immune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 4 6v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-3Z"/><path d="M9 12l2 2 4-4"/></symbol>
+</defs>
+</svg>
+
+<script>
+const SYSTEMS = [
+  {id:'ans', name:'Autonomic Nervous System', icon:'ic-ans'},
+  {id:'cns', name:'Central Nervous System', icon:'ic-cns'},
+  {id:'cardio', name:'Cardiovascular', icon:'ic-cardio'},
+  {id:'resp', name:'Respiratory', icon:'ic-resp'},
+  {id:'gi', name:'Gastrointestinal', icon:'ic-gi'},
+  {id:'endo', name:'Endocrine', icon:'ic-endo'},
+  {id:'analg', name:'Analgesic & Anti-inflammatory', icon:'ic-analg'},
+  {id:'anti', name:'Anti-infective', icon:'ic-anti'},
+  {id:'immune', name:'Immune & Oncology', icon:'ic-immune'},
+];
+
+const CLASSES = [
+// ---------------- ANS ----------------
+{sys:'ans', name:'Direct Cholinergic Agonists', ex:'bethanechol, pilocarpine, carbachol',
+ moa:'Bind and activate muscarinic receptors directly, mimicking acetylcholine — increasing GI/bladder smooth muscle tone, salivation, and pupillary constriction.',
+ se:['bradycardia','salivation','diarrhea','urinary urgency','blurred vision','bronchospasm']},
+{sys:'ans', name:'Anticholinesterases', ex:'neostigmine, physostigmine, pyridostigmine',
+ moa:'Inhibit acetylcholinesterase, preventing ACh breakdown at the synapse — prolongs and amplifies cholinergic transmission at muscarinic and nicotinic sites.',
+ se:['excess salivation','cramping','bradycardia','muscle fasciculation','miosis']},
+{sys:'ans', name:'Anticholinergics (Antimuscarinics)', ex:'atropine, scopolamine, ipratropium',
+ moa:'Competitively block muscarinic ACh receptors, reducing parasympathetic tone — dries secretions, raises heart rate, relaxes smooth muscle, dilates pupils.',
+ se:['dry mouth','blurred vision','urinary retention','constipation','tachycardia','confusion in elderly']},
+{sys:'ans', name:'Adrenergic Agonists (Sympathomimetics)', ex:'epinephrine, albuterol, phenylephrine, clonidine',
+ moa:'Stimulate alpha- and/or beta-adrenergic receptors, reproducing sympathetic "fight-or-flight" effects — receptor selectivity determines whether the effect is vasoconstriction, bronchodilation, or cardiac stimulation.',
+ se:['tachycardia','hypertension','tremor','anxiety','arrhythmia']},
+{sys:'ans', name:'Alpha-1 Blockers', ex:'prazosin, doxazosin, tamsulosin',
+ moa:'Block alpha-1 receptors on vascular and smooth muscle, causing vasodilation and relaxation of bladder-neck/prostatic smooth muscle.',
+ se:['orthostatic hypotension','first-dose syncope','dizziness','reflex tachycardia','nasal congestion']},
+{sys:'ans', name:'Beta Blockers', ex:'propranolol, metoprolol, atenolol, carvedilol',
+ moa:'Competitively block beta-adrenergic receptors, reducing heart rate, contractility, and renin release — lowers cardiac workload and blood pressure.',
+ se:['bradycardia','fatigue','bronchospasm (non-selective)','cold extremities','masked hypoglycemia','erectile dysfunction']},
+
+// ---------------- CNS ----------------
+{sys:'cns', name:'Benzodiazepines', ex:'diazepam, lorazepam, alprazolam, midazolam',
+ moa:'Bind an allosteric site on the GABA-A receptor, increasing the frequency of chloride channel opening — potentiates GABA\'s inhibitory effect on the CNS.',
+ se:['sedation','dependence','anterograde amnesia','respiratory depression (with other CNS depressants)','withdrawal seizures']},
+{sys:'cns', name:'Barbiturates', ex:'phenobarbital, thiopental',
+ moa:'Bind the GABA-A receptor at a distinct site, increasing the duration of chloride channel opening — produces broader CNS depression than benzodiazepines, with a narrower safety margin.',
+ se:['severe respiratory depression','profound sedation','tolerance/dependence','enzyme induction','fatal in overdose']},
+{sys:'cns', name:'Opioid Analgesics', ex:'morphine, oxycodone, fentanyl, codeine',
+ moa:'Agonists at mu-opioid receptors in the CNS and periphery, inhibiting ascending pain pathways and altering pain perception and emotional response to pain.',
+ se:['respiratory depression','constipation','sedation','nausea','miosis','tolerance and dependence']},
+{sys:'cns', name:'General Anesthetics', ex:'propofol, sevoflurane, ketamine',
+ moa:'Produce reversible loss of consciousness and sensation via CNS-wide depression — mechanisms vary by agent, including GABA-A potentiation and NMDA receptor antagonism.',
+ se:['hypotension','respiratory depression','post-op nausea','malignant hyperthermia (rare)','emergence delirium']},
+{sys:'cns', name:'Local Anesthetics', ex:'lidocaine, bupivacaine, procaine',
+ moa:'Block voltage-gated sodium channels in neuronal membranes, preventing depolarization and action-potential propagation, producing reversible loss of sensation in a defined area.',
+ se:['perioral numbness','CNS excitation then depression','cardiac arrhythmia (with IV toxicity)','allergic reaction (esters)']},
+{sys:'cns', name:'Antipsychotics', ex:'haloperidol, risperidone, olanzapine, clozapine',
+ moa:'Primarily block D2 dopamine receptors (typical agents) and additionally serotonin 5-HT2A receptors (atypical agents), reducing dopaminergic overactivity implicated in psychosis.',
+ se:['extrapyramidal symptoms','tardive dyskinesia','weight gain/metabolic syndrome','sedation','hyperprolactinemia','QT prolongation']},
+{sys:'cns', name:'SSRIs', ex:'fluoxetine, sertraline, escitalopram',
+ moa:'Selectively inhibit presynaptic reuptake of serotonin, increasing serotonin availability in the synaptic cleft.',
+ se:['nausea','sexual dysfunction','insomnia','initial anxiety','serotonin syndrome (in combination)']},
+{sys:'cns', name:'SNRIs', ex:'venlafaxine, duloxetine',
+ moa:'Inhibit reuptake of both serotonin and norepinephrine, increasing availability of both neurotransmitters.',
+ se:['hypertension','nausea','insomnia','sweating','sexual dysfunction']},
+{sys:'cns', name:'Tricyclic Antidepressants', ex:'amitriptyline, nortriptyline, imipramine',
+ moa:'Block reuptake of serotonin and norepinephrine; also antagonize muscarinic, histaminic, and alpha-adrenergic receptors, accounting for their broad side-effect profile.',
+ se:['anticholinergic effects','sedation','orthostatic hypotension','cardiac conduction delay','lethal in overdose']},
+{sys:'cns', name:'MAO Inhibitors', ex:'phenelzine, tranylcypromine, selegiline',
+ moa:'Inhibit monoamine oxidase, the enzyme that degrades serotonin, norepinephrine, and dopamine — increases synaptic levels of all three.',
+ se:['hypertensive crisis (with tyramine)','orthostatic hypotension','insomnia','serotonin syndrome (in combination)']},
+{sys:'cns', name:'Anticonvulsants', ex:'phenytoin, valproate, carbamazepine, levetiracetam',
+ moa:'Stabilize neuronal excitability through varied mechanisms — sodium channel blockade, GABA enhancement, or calcium channel modulation — raising the seizure threshold.',
+ se:['sedation','ataxia','gingival hyperplasia (phenytoin)','hepatotoxicity (valproate)','Stevens-Johnson syndrome (rare)']},
+{sys:'cns', name:'Antiparkinsonian Agents', ex:'levodopa/carbidopa, pramipexole',
+ moa:'Levodopa is converted to dopamine in the CNS to replace depleted striatal dopamine; carbidopa blocks peripheral conversion to reduce side effects and improve CNS delivery.',
+ se:['dyskinesia','nausea','orthostatic hypotension','hallucinations','on-off motor fluctuations']},
+{sys:'cns', name:'Skeletal Muscle Relaxants', ex:'baclofen, cyclobenzaprine, tizanidine',
+ moa:'Act centrally to reduce muscle spasm — baclofen via GABA-B receptor agonism at the spinal cord, others via brainstem alpha-2 or serotonergic pathways.',
+ se:['drowsiness','dizziness','dry mouth','muscle weakness','withdrawal spasticity (baclofen)']},
+
+// ---------------- Cardio ----------------
+{sys:'cardio', name:'ACE Inhibitors', ex:'lisinopril, enalapril, ramipril',
+ moa:'Inhibit angiotensin-converting enzyme, blocking conversion of angiotensin I to II — reduces vasoconstriction and aldosterone-driven sodium/water retention.',
+ se:['dry cough','hyperkalemia','angioedema','acute kidney injury (bilateral renal stenosis)','contraindicated in pregnancy']},
+{sys:'cardio', name:'ARBs', ex:'losartan, valsartan, irbesartan',
+ moa:'Block the AT1 receptor, preventing angiotensin II from binding — produces similar hemodynamic effects to ACE inhibitors without bradykinin-mediated cough.',
+ se:['hyperkalemia','dizziness','renal impairment (bilateral stenosis)','contraindicated in pregnancy']},
+{sys:'cardio', name:'Calcium Channel Blockers', ex:'amlodipine, diltiazem, verapamil',
+ moa:'Block L-type calcium channels in vascular and/or cardiac muscle, reducing calcium influx — causes vasodilation and, for non-dihydropyridines, reduced heart rate and contractility.',
+ se:['peripheral edema','flushing','headache','gingival hyperplasia','bradycardia (non-dihydropyridines)','constipation (verapamil)']},
+{sys:'cardio', name:'Diuretics', ex:'hydrochlorothiazide, furosemide, spironolactone',
+ moa:'Increase renal sodium and water excretion at different nephron sites — thiazides (distal tubule), loop agents (loop of Henle), and potassium-sparing agents (collecting duct) — reducing circulating volume and blood pressure.',
+ se:['electrolyte disturbances','dehydration','ototoxicity (loop, high dose)','hyperkalemia (K-sparing)','hyperuricemia']},
+{sys:'cardio', name:'Antiarrhythmics', ex:'amiodarone, lidocaine, sotalol, flecainide',
+ moa:'Modulate cardiac ion channels (sodium, potassium, calcium) or beta-adrenergic tone to normalize abnormal impulse conduction, grouped as Vaughan-Williams Classes I–IV.',
+ se:['proarrhythmia','QT prolongation','thyroid/pulmonary toxicity (amiodarone)','bradycardia','hypotension']},
+{sys:'cardio', name:'Nitrates', ex:'nitroglycerin, isosorbide dinitrate',
+ moa:'Release nitric oxide, activating guanylate cyclase to increase cGMP — causes venodilation predominantly, reducing preload and myocardial oxygen demand.',
+ se:['headache','reflex tachycardia','orthostatic hypotension','tolerance with continuous use']},
+{sys:'cardio', name:'Statins', ex:'atorvastatin, simvastatin, rosuvastatin',
+ moa:'Inhibit HMG-CoA reductase, the rate-limiting enzyme in hepatic cholesterol synthesis — upregulates LDL receptors, lowering circulating LDL cholesterol.',
+ se:['myalgia','myopathy/rhabdomyolysis (rare)','elevated liver enzymes','new-onset diabetes (small risk)']},
+{sys:'cardio', name:'Anticoagulants', ex:'heparin, warfarin, apixaban, dabigatran',
+ moa:'Interrupt the coagulation cascade — heparin potentiates antithrombin, warfarin blocks vitamin K–dependent clotting factor synthesis, and DOACs directly inhibit factor Xa or thrombin.',
+ se:['bleeding','bruising','heparin-induced thrombocytopenia (heparin)','skin necrosis (warfarin, early therapy)']},
+{sys:'cardio', name:'Antiplatelets', ex:'aspirin, clopidogrel, ticagrelor',
+ moa:'Inhibit platelet aggregation — aspirin irreversibly blocks COX-1/thromboxane A2 synthesis, while P2Y12 inhibitors block ADP-mediated platelet activation.',
+ se:['bleeding','GI upset (aspirin)','bruising','thrombotic thrombocytopenic purpura (rare, clopidogrel)']},
+
+// ---------------- Respiratory ----------------
+{sys:'resp', name:'Beta-2 Agonist Bronchodilators', ex:'albuterol, salmeterol, formoterol',
+ moa:'Stimulate beta-2 adrenergic receptors on bronchial smooth muscle, activating adenylate cyclase and relaxing airway muscle to relieve bronchospasm.',
+ se:['tremor','tachycardia','nervousness','hypokalemia (high dose)','paradoxical bronchospasm (rare)']},
+{sys:'resp', name:'Inhaled Corticosteroids', ex:'fluticasone, budesonide, beclomethasone',
+ moa:'Suppress airway inflammation by inhibiting phospholipase A2 and downstream inflammatory mediator production, reducing mucosal edema and mucus secretion.',
+ se:['oral thrush','hoarseness','growth suppression in children (high dose)','adrenal suppression (rare, high dose)']},
+{sys:'resp', name:'H1 Antihistamines', ex:'diphenhydramine, cetirizine, loratadine',
+ moa:'Block histamine H1 receptors, preventing histamine-mediated vasodilation, capillary permeability, and itching in allergic reactions.',
+ se:['sedation (first-generation)','dry mouth','urinary retention','minimal sedation (second-generation)']},
+{sys:'resp', name:'Leukotriene Modifiers', ex:'montelukast, zafirlukast',
+ moa:'Block leukotriene receptors or synthesis, reducing bronchoconstriction, mucus secretion, and inflammatory cell recruitment triggered by leukotrienes.',
+ se:['headache','neuropsychiatric effects (mood changes)','GI upset']},
+
+// ---------------- GI ----------------
+{sys:'gi', name:'Proton Pump Inhibitors', ex:'omeprazole, pantoprazole, esomeprazole',
+ moa:'Irreversibly inhibit the H+/K+ ATPase pump in gastric parietal cells, the final step of acid secretion, producing potent and sustained acid suppression.',
+ se:['headache','increased fracture risk (long-term)','vitamin B12/magnesium deficiency','C. difficile risk','rebound acid hypersecretion']},
+{sys:'gi', name:'H2 Receptor Antagonists', ex:'famotidine, ranitidine, cimetidine',
+ moa:'Block histamine H2 receptors on parietal cells, reducing histamine-stimulated gastric acid secretion.',
+ se:['headache','dizziness','gynecomastia (cimetidine)','confusion in elderly']},
+{sys:'gi', name:'Antiemetics', ex:'ondansetron, metoclopramide, prochlorperazine',
+ moa:'Block emetogenic signaling at various sites — ondansetron antagonizes 5-HT3 receptors in the gut and CNS, while dopamine antagonists act on the chemoreceptor trigger zone.',
+ se:['QT prolongation (ondansetron)','extrapyramidal symptoms (metoclopramide)','constipation','sedation']},
+{sys:'gi', name:'Laxatives', ex:'polyethylene glycol, bisacodyl, docusate',
+ moa:'Promote bowel movement through osmotic water retention, stimulant effects on colonic motility, or stool-softening surfactant action, depending on the agent.',
+ se:['abdominal cramping','electrolyte disturbance (overuse)','dependence with chronic stimulant use','diarrhea']},
+
+// ---------------- Endocrine ----------------
+{sys:'endo', name:'Insulin', ex:'regular, NPH, insulin glargine, insulin lispro',
+ moa:'Binds insulin receptors to promote cellular glucose uptake, glycogen synthesis, and lipogenesis while suppressing hepatic glucose output — replaces or supplements endogenous insulin.',
+ se:['hypoglycemia','weight gain','lipodystrophy at injection sites','hypokalemia']},
+{sys:'endo', name:'Biguanides', ex:'metformin',
+ moa:'Reduces hepatic gluconeogenesis and increases peripheral insulin sensitivity, lowering blood glucose without stimulating insulin release.',
+ se:['GI upset','lactic acidosis (rare)','vitamin B12 deficiency (long-term)']},
+{sys:'endo', name:'Sulfonylureas', ex:'glipizide, glyburide, glimepiride',
+ moa:'Bind pancreatic beta-cell sulfonylurea receptors, closing ATP-sensitive potassium channels and triggering insulin release independent of glucose level.',
+ se:['hypoglycemia','weight gain','skin reactions']},
+{sys:'endo', name:'Systemic Corticosteroids', ex:'prednisone, hydrocortisone, dexamethasone',
+ moa:'Bind intracellular glucocorticoid receptors, altering gene transcription to broadly suppress inflammatory and immune responses and affect metabolism.',
+ se:['hyperglycemia','osteoporosis','adrenal suppression','weight gain','mood changes','increased infection risk']},
+{sys:'endo', name:'Thyroid Hormone / Antithyroid Agents', ex:'levothyroxine, methimazole, propylthiouracil',
+ moa:'Levothyroxine replaces deficient thyroid hormone; antithyroid drugs inhibit thyroid peroxidase, blocking new hormone synthesis in hyperthyroidism.',
+ se:['palpitations/tremor (excess levothyroxine)','agranulocytosis (antithyroid drugs, rare)','hepatotoxicity (PTU)']},
+
+// ---------------- Analgesic ----------------
+{sys:'analg', name:'NSAIDs', ex:'ibuprofen, naproxen, diclofenac',
+ moa:'Non-selectively inhibit cyclooxygenase (COX-1 and COX-2), reducing prostaglandin synthesis responsible for pain, fever, and inflammation.',
+ se:['GI ulceration/bleeding','renal impairment','increased cardiovascular risk','platelet inhibition']},
+{sys:'analg', name:'COX-2 Selective Inhibitors', ex:'celecoxib',
+ moa:'Selectively inhibit COX-2, sparing COX-1-mediated gastric-protective prostaglandins — reduces inflammation with lower GI toxicity than non-selective NSAIDs.',
+ se:['increased cardiovascular risk','renal impairment','edema']},
+{sys:'analg', name:'Acetaminophen (Paracetamol)', ex:'acetaminophen',
+ moa:'Thought to inhibit central prostaglandin synthesis (COX inhibition predominantly in the CNS), producing analgesic and antipyretic effects with minimal peripheral anti-inflammatory action.',
+ se:['hepatotoxicity (overdose)','minimal GI effects at normal dose']},
+
+// ---------------- Anti-infective ----------------
+{sys:'anti', name:'Penicillins', ex:'amoxicillin, ampicillin, piperacillin',
+ moa:'Bind penicillin-binding proteins to inhibit bacterial cell wall (peptidoglycan) cross-linking, causing cell lysis in actively dividing bacteria.',
+ se:['hypersensitivity/anaphylaxis','rash','GI upset','C. difficile colitis']},
+{sys:'anti', name:'Cephalosporins', ex:'cephalexin, ceftriaxone, cefepime',
+ moa:'Beta-lactam antibiotics that inhibit cell wall synthesis similarly to penicillins, with broader generational spectrum against gram-negative organisms.',
+ se:['hypersensitivity (partial cross-reactivity with penicillins)','GI upset','C. difficile colitis']},
+{sys:'anti', name:'Macrolides', ex:'azithromycin, clarithromycin, erythromycin',
+ moa:'Bind the 50S ribosomal subunit, blocking bacterial protein synthesis translocation.',
+ se:['GI upset','QT prolongation','hepatotoxicity','drug interactions (CYP3A4 inhibition)']},
+{sys:'anti', name:'Fluoroquinolones', ex:'ciprofloxacin, levofloxacin, moxifloxacin',
+ moa:'Inhibit bacterial DNA gyrase and topoisomerase IV, preventing DNA supercoiling and replication.',
+ se:['tendon rupture/tendinitis','QT prolongation','peripheral neuropathy','CNS effects','photosensitivity']},
+{sys:'anti', name:'Aminoglycosides', ex:'gentamicin, tobramycin, amikacin',
+ moa:'Bind the 30S ribosomal subunit, causing misreading of mRNA and defective bacterial protein synthesis; bactericidal, requires oxygen-dependent uptake.',
+ se:['nephrotoxicity','ototoxicity','neuromuscular blockade (rare)']},
+{sys:'anti', name:'Tetracyclines', ex:'doxycycline, minocycline, tetracycline',
+ moa:'Bind the 30S ribosomal subunit, blocking aminoacyl-tRNA attachment and halting bacterial protein synthesis.',
+ se:['tooth discoloration in children','photosensitivity','GI upset','contraindicated in pregnancy']},
+{sys:'anti', name:'Sulfonamides', ex:'sulfamethoxazole/trimethoprim',
+ moa:'Sulfamethoxazole inhibits dihydropteroate synthase and trimethoprim inhibits dihydrofolate reductase — sequential blockade of bacterial folate synthesis.',
+ se:['hypersensitivity/Stevens-Johnson syndrome','hyperkalemia','hemolysis (G6PD deficiency)','photosensitivity']},
+{sys:'anti', name:'Antivirals (Nucleoside Analogs)', ex:'acyclovir, tenofovir, oseltamivir',
+ moa:'Incorporate into or inhibit viral nucleic acid synthesis after activation by viral or host enzymes, halting viral replication.',
+ se:['renal impairment (acyclovir, crystal nephropathy)','GI upset','headache']},
+{sys:'anti', name:'Antifungals (Azoles)', ex:'fluconazole, itraconazole, voriconazole',
+ moa:'Inhibit fungal cytochrome P450-dependent lanosterol demethylase, blocking ergosterol synthesis and disrupting fungal cell membrane integrity.',
+ se:['hepatotoxicity','QT prolongation','GI upset','drug interactions (CYP450 inhibition)']},
+{sys:'anti', name:'Antitubercular Agents', ex:'isoniazid, rifampin, ethambutol, pyrazinamide',
+ moa:'Act on distinct mycobacterial targets — isoniazid inhibits mycolic acid synthesis, rifampin blocks RNA polymerase — used in combination to prevent resistance.',
+ se:['hepatotoxicity','peripheral neuropathy (isoniazid)','orange body fluids (rifampin)','optic neuritis (ethambutol)']},
+
+// ---------------- Immune / Onc ----------------
+{sys:'immune', name:'Calcineurin Inhibitors', ex:'cyclosporine, tacrolimus',
+ moa:'Inhibit calcineurin, blocking IL-2 gene transcription in T-lymphocytes and suppressing T-cell mediated immune activation.',
+ se:['nephrotoxicity','hypertension','tremor','increased infection and malignancy risk']},
+{sys:'immune', name:'Antimetabolite Immunosuppressants', ex:'azathioprine, mycophenolate, methotrexate',
+ moa:'Interfere with purine or folate metabolism required for rapid lymphocyte proliferation, suppressing immune cell expansion.',
+ se:['bone marrow suppression','GI upset','hepatotoxicity','increased infection risk']},
+{sys:'immune', name:'Alkylating Agents', ex:'cyclophosphamide, cisplatin',
+ moa:'Form covalent cross-links in DNA, preventing strand separation and replication, leading to apoptosis of rapidly dividing cells.',
+ se:['bone marrow suppression','nausea/vomiting','hemorrhagic cystitis (cyclophosphamide)','nephrotoxicity (cisplatin)']},
+{sys:'immune', name:'Antimetabolite Chemotherapy', ex:'methotrexate, 5-fluorouracil, mercaptopurine',
+ moa:'Mimic natural metabolites to disrupt DNA/RNA synthesis in rapidly dividing cancer cells, halting proliferation.',
+ se:['bone marrow suppression','mucositis','hepatotoxicity','GI upset']},
+];
+
+// ---------- render ----------
+const nav = document.getElementById('indexNav');
+const main = document.getElementById('main');
+
+function iconSVG(id){ return `<svg><use href="#${id}"></use></svg>`; }
+
+function drugFields(exStr){
+  const drugs = exStr.split(',').map(d=>d.trim()).filter(Boolean);
+  const common = drugs.slice(0, Math.min(2, drugs.length));
+  const other = drugs.slice(common.length);
+  let html = `<div class="field">
+    <div class="field-label">Common Drugs</div>
+    <ul class="drug-list common">${common.map(d=>`<li>${d}</li>`).join('')}</ul>
+  </div>`;
+  if(other.length){
+    html += `<div class="field">
+      <div class="field-label other">Other / Related Drugs</div>
+      <ul class="drug-list other">${other.map(d=>`<li>${d}</li>`).join('')}</ul>
+    </div>`;
+  }
+  return html;
+}
+
+SYSTEMS.forEach(s=>{
+  const a = document.createElement('a');
+  a.href = '#sys-'+s.id;
+  a.className = 'tab';
+  a.dataset.sys = s.id;
+  a.innerHTML = iconSVG(s.icon) + `<span>${s.name}</span><span class="n">${CLASSES.filter(c=>c.sys===s.id).length}</span>`;
+  nav.appendChild(a);
+});
+
+function renderMain(filterText){
+  main.innerHTML = '';
+  const q = (filterText||'').trim().toLowerCase();
+  let totalShown = 0;
+
+  SYSTEMS.forEach(s=>{
+    const items = CLASSES.filter(c=>{
+      if(c.sys !== s.id) return false;
+      if(!q) return true;
+      return c.name.toLowerCase().includes(q) || c.ex.toLowerCase().includes(q) || c.moa.toLowerCase().includes(q);
+    });
+    if(items.length === 0) return;
+    totalShown += items.length;
+
+    const section = document.createElement('section');
+    section.className = 'system-section';
+    section.id = 'sys-'+s.id;
+
+    const head = document.createElement('div');
+    head.className = 'system-head';
+    head.innerHTML = iconSVG(s.icon) + `<h2>${s.name}</h2><span class="tag">${items.length} class${items.length>1?'es':''}</span>`;
+    section.appendChild(head);
+
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+
+    items.forEach(c=>{
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-head">
+          <div class="card-icon">${iconSVG(s.icon)}</div>
+          <h3>${c.name}</h3>
+        </div>
+        <div class="card-body">
+          ${drugFields(c.ex)}
+          <div class="field">
+            <div class="field-label">Mechanism</div>
+            <p class="moa-text">${c.moa}</p>
+          </div>
+          <div class="field">
+            <div class="field-label se">Adverse Effects</div>
+            <ul class="se-list">${c.se.map(x=>`<li>${x}</li>`).join('')}</ul>
+          </div>
+        </div>`;
+      grid.appendChild(card);
+    });
+
+    section.appendChild(grid);
+    main.appendChild(section);
+  });
+
+  if(totalShown === 0){
+    main.innerHTML = `<div class="no-results">No classes match "${filterText}". Try a different drug or class name.</div>`;
+  }
+  document.getElementById('countBadge').textContent = q ? `${totalShown} match${totalShown!==1?'es':''}` : '';
+}
+
+document.getElementById('totalCount').textContent = `${CLASSES.length} drug classes · ${SYSTEMS.length} systems`;
+renderMain('');
+
+document.getElementById('search').addEventListener('input', (e)=>{
+  renderMain(e.target.value);
+});
+
+// active tab highlighting on scroll
+const tabs = Array.from(document.querySelectorAll('nav.index .tab'));
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const id = entry.target.id.replace('sys-','');
+      tabs.forEach(t=>t.classList.toggle('active', t.dataset.sys===id));
+    }
+  });
+}, {rootMargin:'-10% 0px -75% 0px'});
+
+function observeSections(){
+  document.querySelectorAll('.system-section').forEach(sec=>observer.observe(sec));
+}
+observeSections();
+new MutationObserver(observeSections).observe(main, {childList:true});
+</script>
+</body>
+</html>
